@@ -1,0 +1,20 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+    <h1>Статьи</h1>
+    
+    {% if articles %}
+        {% for article in articles %}
+            <div class="article">
+                <h3>{{ article.title }}</h3>
+                <p>{{ article.content|truncatewords:30 }}</p>
+                <div class="actions">
+                    <a href="{% url 'article_edit' article.id %}" class="btn">Редактировать</a>
+                </div>
+                <small>Создано: {{ article.created_at|date:"d.m.Y H:i" }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Статей пока нет. <a href="{% url 'article_create' %}">Создать первую?</a></p>
+    {% endif %}
+{% endblock %}

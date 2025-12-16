@@ -1,0 +1,28 @@
+{% extends 'articles/base.html' %}
+
+{% block title %}
+    {% if article %}Редактировать статью{% else %}Создать статью{% endif %}
+{% endblock %}
+
+{% block content %}
+    <h1>{% if article %}Редактировать статью{% else %}Создать статью{% endif %}</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label>Заголовок:</label>
+            <input type="text" name="title" value="{{ article.title|default:'' }}" required>
+        </div>
+        
+        <div>
+            <label>Содержание:</label>
+            <textarea name="content" required>{{ article.content|default:'' }}</textarea>
+        </div>
+        
+        <div>
+            <button type="submit">{% if article %}Сохранить{% else %}Создать{% endif %}</button>
+            <a href="{% url 'article_list' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+{% endblock %}
